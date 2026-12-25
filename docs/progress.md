@@ -40,3 +40,8 @@
   mode, a whole battle or campaign played normally, the sound of the music, another emulator or a real PC-98.
 - Trial patches (work/patches, not in git): A 7 KB, B 15 KB, C 16 KB; each rebuilds its English disk exactly.
 - Next: the user decides on the music repair and reviews the wording (milestone 8); then release (milestone 9, ask first).
+
+## 2026-12-25 Release 1.0
+- Finished: music repair in the normal build; final disks tested with no board, 26K and 86 in both modes, with save and reload;
+  patches made with smallpatch.py and checked with xdelta3; README, screenshots; released as harlock-pc98-en v1.0.
+- Next: the user's wording review and players' reports; a full play-through; a test on another emulator.

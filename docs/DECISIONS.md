@@ -9,4 +9,4 @@
 - 2026-12-25: the unused sixth scenarios and the former owner's saves stay Japanese. Reverse: add lines to text/data.tsv.
 - 2026-12-25: naming words are 3 letters + space, so two words and a number still fit the 10-column name. Reverse: CO:55010-55050 in text/program.tsv.
 - 2026-12-25: English logo redrawn in the style of the original (Impact, yellow and red); third credit line for the translation. Reverse: delete tools/title.py.
-- 2026-12-25: the music driver repair is NOT in the normal build, because the rule is translation changes only. The user decides. Switch: build.py soundfix.
+- 2026-12-25: the music driver repair is in the normal build: the user chose it ("yes issue it with the problem fixed"). Reverse: build.py nosoundfix.

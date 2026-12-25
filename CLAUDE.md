@@ -34,7 +34,7 @@ the tools; the game runs in the private emulator (tools/emu.py). State: docs/pro
   reverse it, and move on.
 
 ## Tools (Python 3; `python -X utf8 tools/X.py`)
-**build.py** (text/*.tsv + title.py -> English disks work/test/harlock_en_A/B/C.d88; `soundfix` = music repair) · title.py (title picture) ·
+**build.py** (text/*.tsv + title.py -> English disks work/test/harlock_en_A/B/C.d88; music repair included, `nosoundfix` leaves it out) · title.py (title picture) ·
 extract.py (disks -> work/, all Japanese -> work/strings.tsv) · pictures.py (pictures -> PNG; Pillow, numpy) ·
 first_english.py (round-trip check + proof disks in work/test/) · n88disk.py (disk image and file system) ·
 emu.py (invisible emulator runs, screenshots) · contact.py (contact sheets) · listing.py (readable
