@@ -1,0 +1,9 @@
+work/
+captures/
+*.zip
+*.d88
+*.rom
+*.ROM
+font.bmp
+xdelta3.exe
+__pycache__/

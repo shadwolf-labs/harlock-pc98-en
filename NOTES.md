@@ -1,0 +1,63 @@
+# Technical findings (feasibility study, 2026-12-25)
+Marked **[proved]** = checked on the data, **[likely]** = strong inference, **[open]** = unknown.
+
+## The dump
+- Zip from archive.org (item uchuu-kaizoku-captain-harlock), four 5.25" disks A-D as SCP/MFI/HFE (flux) and D88 (sectors).
+- **A** = program + N88-DISK BASIC itself. **B** = fleet mode (HRC000). **C** = boarding mode (HRC001).
+  Boots from drive 1 (`run "CO"`), scenario disk in drive 2 (all data is opened as `2:name`).
+- **D is a formatted blank** [proved]: all 153 tracks are the same block of a disk copier's memory (a list of other games).
+  The game never names it. Its original purpose (user/save disk?) is [open]; it needs no translation.
+- **Copy protection** [proved]: the flux image of A has 3 abnormal sectors on track 18 (IDs 247, 246, 9). The D88 has a plain
+  track 18 and differs from the flux in 4 more bytes, in melt.bin (track 69, sector 6, bytes 53-54 and 74-75: two CALLs
+  became MOV AX,0). So the D88 set is already altered by the dumper. Use the D88s; leave melt.bin alone.
+  B and C: D88 identical to flux.
+- **Not a pristine copy** [proved]: B holds four saves of another game (UC0080.d 0-3, a Gundam campaign), and the save slots
+  (HRC00x.d 0-3) and CAMS hold played games with joke unit names. Whether that came from a former owner or the maker is [open].
+- HRC000.M03 (a map) on B is overwritten with machine code. The disk reads back without errors, so it is not a bad dump.
+  No scenario refers to it. The last scenario of each mode (S06) asks for maps SPC8 / HLS8, which are not on the disks [open:
+  hidden or unfinished? test it in the emulator before translating].
+
+## Disk and file formats (details in the tools' headers)
+- File system: N88-DISK BASIC, see n88disk.py [proved: rewriting every file of A and B gives the identical disk].
+- **Space**: A has 89 free tracks. **B and C have none**, so a file there can't outgrow its own tracks. Text files are padded
+  and English in half-width letters takes fewer bytes than kanji, so this should not bite.
+- Programs CO (start, menus, setup), GDO.sy2 (battle), GDO.end (results) are N88-BASIC saved with ,P: each byte is just
+  rotated one bit. After the last line comes an unrotated 1a. [proved: decode + encode is identical for all three]
+- A's deleted areas hold plain-text source of older versions of the same engine ("GUNDAM Desert Operation"); the same
+  line numbers often match. Use it to work out the remaining BASIC tokens. It is not the live program.
+- ERS = the crash screen, plain text BASIC. HDISP.EXE, melt.bin, PROT.BIN = machine code, no text. BM2.BIN = music.
+- Text: NEC JIS (`ESC K` kanji `ESC H`), half-width katakana and ASCII. No custom font, no compression: the machine's
+  own character ROM draws it, so **half-width English needs no font work** and takes half the width of a kanji.
+
+## Where the Japanese is (every file on A, B and C was accounted for)
+1. Programs: `"..."` strings plus DATA word lists (CO lines 55010-55050: unit-name parts and ranks), and the ERS screen.
+   Many strings are repeated in two or three programs.
+2. Data files: JOBCON (mode and scenario names), .DAT (units, weapons), .S0n / .C0n (scenario / campaign maps' titles and
+   named characters), plus the saves (.d n) and CAMS.
+3. Pictures: OPN (title: logo and two credit lines; identical on B and C). The sheets HRC000/HRC001 carry only Latin
+   abbreviations (DS, KE ...); the handwriting at the bottom of HRC000 is the artists' notes to the programmer
+   ("the star's position changed", "all Harlock-side backgrounds are now blue") [likely never shown].
+   HRW, MZW, CPCL (win/clear pictures): no text.
+There is no story text on the disks; the story was presumably in the printed manual / "Data Manual Book" [likely].
+
+## Traps
+- Data files are read with BASIC's INPUT # / LINE INPUT #. With plain INPUT #, a **comma or quote ends the field**: avoid
+  both in names. The numbers beside names look column-based: keep every line's layout (check *UD.LOAD, *SC.LOAD).
+- Screen layout is fixed columns (LOCATE x,y + PRINT). Replace text with the same number of columns.
+- Lines in the DATA lists feed a name generator (rank + number + unit type); English word order will need a code change.
+- Program size: GDO.sy2 is already 48 KB; BASIC's memory limit is [open]. Don't let it grow.
+- Keep line numbers unchanged (GOTO/GOSUB store them).
+- GDO.sy2 line 40990 runs "GDO.op2", which no longer exists: leftover demo code [likely unreachable].
+
+## Emulator (tools/emu.py; the original runs in both modes) [proved]
+- Private copy of Neko Project 21/W 0.86 rev84 in captures/np21w (from the user's Downloads folder; never touch that one).
+- A real BIOS is needed: without it the screen says "BASIC needs BIOS.ROM". The user's BIOS.ROM (98,304 bytes, contains
+  "N-88 BASIC(86) version 2.0", SHA-1 910fae67...) works; which PC-98 model it is from is unknown. Never commit it.
+- No font ROM: the emulator draws letters from a Windows font, so letter shapes are not those of a real PC-98 [open].
+- The arrow keys did not move the cursor in the start menu; the number pad does (8/2/4/6). **Space** = confirm, Enter does
+  nothing on the title screen. F1-F5 = the five buttons at the bottom; Esc goes back.
+- Start-up to title: about 12 s. A battle loads in roughly 10 s. Save states work; a state belongs to its run folder (copy
+  np21x64w.S0n to another run's folder to branch from it).
+- Menu path: Space, then Scenario / Campaign / Load Game, scenario, side (Harlock / Mazone / human vs human), battle.
+- The scenario menu lists five scenarios: the sixth (S06) is not offered [proved for both modes]. How to reach it is [open].
+- The fight window (animation, names, HP) opens over the map, also during the computer's turn.

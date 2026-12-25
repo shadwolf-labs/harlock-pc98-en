@@ -1,0 +1,17 @@
+# Progress
+
+## 2026-12-25 Feasibility study
+- Finished: see NOTES.md and milestone 0 in PLAN.md.
+- Not done: nothing has been run in an emulator (no PC-98 ROM files available).
+- Next: milestone 1.
+
+## 2026-12-25 Milestone 1 (mostly) and 2
+- Finished: tools/emu.py (hidden desktop, no sound, disk copies per run). Original runs in fleet and boarding mode.
+  The first_english.py disks run and show the English words (captures/runs/T2).
+- Screens captured (captures/runs, overview in sheet*.png): title, all start menus, both battle maps, unit panel, move,
+  reinforcements, unit list, stats table, unit naming, system menu, save slots, computer's turn, boarding fight window,
+  campaign 1 start.
+- Still missing: choosing a weapon and attacking by hand, launch, resupply / rearm / docking, error messages, end of battle
+  and results, win/clear pictures, loading one of the old saves to the end, the ERS crash screen, S06.
+- Didn't work: Enter and the arrow keys in menus (see NOTES, Emulator).
+- Next: the missing screens, then milestone 3.
