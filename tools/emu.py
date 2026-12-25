@@ -4,7 +4,7 @@
 
 Writes to captures/runs/NAME/. The disks are copied there first: the game may write to them, the originals stay as they are.
 Steps: wait:S | shot:NAME | every:S:N:NAME (N screenshots S seconds apart) | key:K[*n] (Enter Esc Space Up Down Left
-Right F1-F10, N0-N9 = number pad, letters, digits) | save:N / load:N (save state 0-9)
+Right F1-F10, N0-N9 = number pad, letters, digits) | tap:K[@SECONDS] (short press, default 0.02) | save:N / load:N (save state 0-9)
 Machine ROMs, supplied by the user, go in captures/np21w/ (bios.rom, font.rom, sound.rom). Without them the emulator
 uses its own stand-in BIOS. Environment SND=2 (PC-9801-26K) or 4 (86) fits a sound board, still at volume 0;
 NOSNDROM=1 leaves sound.rom out; INI="key=value;key=value" adds emulator settings;
@@ -118,6 +118,7 @@ def main(a):
             elif k == 'key':
                 c, _, n = v.partition('*')
                 for _ in range(int(n or 1)): e.key(c)
+            elif k == 'tap': e.key(v.split('@')[0], float((v.split('@') + ['.02'])[1]))
             elif k == 'save': e.menu(40201 + int(v))
             elif k == 'load': e.menu(40251 + int(v))
             else: raise SystemExit('unknown step ' + st)
