@@ -1,0 +1,117 @@
+# file:line#n<TAB>English<TAB>| ends the text (shows spaces); * = may be longer than the original, place checked by eye
+CO:20630#0	 New      |
+CO:20640#0	 Continue |
+GDO.sy2:5994#0	Campaign continues|
+CO:5994#0	Campaign continues|
+GDO.end:5994#0	Campaign continues|
+GDO.sy2:11570#0	Reinf. |
+GDO.sy2:11570#1	Support |
+GDO.sy2:11570#2	Support |
+CO:45030#0	Put the CLASSIC OPERATION (SYSTEM) disk in drive 2|
+CO:45040#0	and press the space bar.|
+CO:45120#0	CLASSIC OPERATION found.|
+CO:45130#0	Put the original disk 2 back and press the space bar.|*
+CO:46002#0	CLASSIC OPERATION not found.|
+GDO.sy2:9130#1	Resupply:|
+GDO.end:9130#1	Resupply:|
+GDO.sy2:9130#2	Landing: |
+GDO.end:9130#2	Landing: |
+GDO.sy2:9140#1	 - confirm? |
+GDO.end:9140#1	 - confirm? |
+GDO.sy2:9140#2	 - confirm? |
+GDO.end:9140#2	 - confirm? |
+GDO.sy2:9160#0	No room left                     |
+GDO.end:9160#0	No room left                     |
+GDO.sy2:45510#0	Target stands alone|
+GDO.sy2:45518#0	Target fully trapped|
+GDO.sy2:45520#0	Target is surrounded|
+GDO.sy2:45530#0	Target has support|
+GDO.sy2:45540#0	Target in good cover|
+GDO.sy2:9920#0	Shiel|
+GDO.end:9920#0	Shiel|
+GDO.sy2:9930#0	Blocked by shield!|
+GDO.end:9930#0	Blocked by shield!|
+GDO.sy2:5770#0	Load-out  No.1 No.2 No.3 No.4|
+GDO.sy2:5774#1	Fuel(EP)|
+GDO.sy2:5640#0	No free hex to use|
+GDO.sy2:8130#0	 Move   Attack  Launch  OPTION  SYSTEM|
+CO:8130#0	 Move   Attack  Launch  OPTION  SYSTEM|
+GDO.end:8130#0	 Move   Attack  Launch  OPTION  SYSTEM|
+GDO.sy2:5838#0	Resupplying at base |
+GDO.sy2:5838#1	Docking at colony   |
+GDO.sy2:5854#0	Capturing the base  |
+GDO.sy2:5854#1	Capturing the colony|
+GDO.sy2:3587#0	Flagship sunk!|
+GDO.end:3587#0	Flagship sunk!|
+GDO.sy2:3587#2	Commander down|
+GDO.end:3587#2	Commander down|
+GDO.sy2:3540#0	 abandoned: no fuel |
+GDO.end:3540#0	 abandoned: no fuel |
+GDO.sy2:3711#0	Not the flagship|*
+GDO.sy2:3711#2	Not the commander|*
+GDO.sy2:3712#0	!|
+GDO.sy2:3790#0	Not enough VP     |
+GDO.sy2:3800#0	Unit limit reached|
+GDO.end:30066#0	Marginal|*
+GDO.end:30066#1	Limited|*
+GDO.end:30066#2	Tactical|*
+GDO.end:30066#3	Strategic|*
+GDO.end:30066#4	Total strategic|*
+GDO.end:30067#0	 victory|*
+GDO.end:30068#0	retreat: time ran out|*
+GDO.end:30072#0	Turn |*
+GDO.end:30072#1	  |
+GDO.end:30074#0	 survival rate: |*
+GDO.end:30074#1	%|
+GDO.end:30076#0	CONGRATULATIONS!!  Every campaign map cleared (|
+CO:20350#0	 2 Players  |
+GDO.sy2:9635#0	Class    Code Mv Ar Du Ev Ft Ld|
+GDO.end:9635#0	Class    Code Mv Ar Du Ev Ft Ld|
+GDO.sy2:9470#0	EndTrn   SAVE   SOUND    BEEP         |
+GDO.sy2:9480#0	 Reinf   Units   Stats           Name  |
+GDO.end:9470#0	EndTrn   SAVE           SOUND         |
+GDO.end:9480#0	 Reinf   Units   Stats                 |
+GDO.sy2:9440#0	VP   |
+CO:9440#0	VP   |
+GDO.end:9440#0	VP   |
+GDO.sy2:9735#0	No.Class    Code Lev x/y  EP  HP|
+GDO.end:9735#0	No.Class    Code Lev x/y  EP  HP|
+GDO.sy2:9782#3	On ## |
+GDO.sy2:9784#0	Done  |
+GDO.end:9784#0	Done  |
+GDO.sy2:9784#1	Moved |
+GDO.end:9784#1	Moved |
+GDO.sy2:9784#2	Fought|
+GDO.end:9784#2	Fought|
+GDO.end:9782#3	Aboard|
+GDO.sy2:32130#0	Type Unit Rank No +  Set name|
+GDO.sy2:7754#1	(Cmdr)|
+CO:7754#1	(Cmdr)|
+GDO.end:7754#1	(Cmdr)|
+GDO.sy2:7754#2	(Flag)|
+CO:7754#2	(Flag)|
+GDO.end:7754#2	(Flag)|
+GDO.sy2:7780#0	Moved   |
+CO:7780#0	Moved   |
+GDO.end:7780#0	Moved   |
+GDO.sy2:7782#0	Attacked |
+CO:7782#0	Attacked |
+GDO.end:7782#0	Attacked |
+GDO.sy2:9030#0	Bays|
+CO:9030#0	Bays|
+GDO.end:9030#0	Bays|
+GDO.sy2:8370#0	  Weapon  Rng  Pwr  Hit% Ammo|
+GDO.end:8370#0	  Weapon  Rng  Pwr  Hit% Ammo|
+GDO.sy2:8371#0	  Dock  Colony|
+GDO.sy2:8371#1	  Supply  Base|
+GDO.sy2:8372#0	 Melee     1 h|
+GDO.end:8372#0	 Melee     1 h|
+GDO.sy2:8372#1	Capture Colony|
+GDO.end:8372#1	Capture Colony|
+GDO.sy2:8372#2	Capture   Base|
+CO:20330#1	    |
+CO:20340#1	    |
+CO:55010#D	Arm ,Mec ,Inf ,Ind ,Mix ,Spt ,Log ,Rnf ,Spc ,Mob ,Int ,Esc ,Abn ,Mar |
+CO:55020#D	Cor ,Div ,Bde ,Rgt ,Bn  ,Co  ,Plt ,Unt ,Flt ,Sqn ,Frc ,Grp ,Frt ,Bse |
+CO:55030#D	Sgt ,SgM ,Cpl ,2Lt ,1Lt ,Cpt ,Maj ,LtC ,Col ,BGn ,MGn ,LGn ,Gen ,Cmd |
+CO:55050#D	No,Tm,Ld,AC,HQ,Dt,Am,Gp,Wr,Tr,<3>,<2>,<1>,<0>|
