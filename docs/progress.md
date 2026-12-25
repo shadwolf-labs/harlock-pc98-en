@@ -29,3 +29,14 @@
 - Learned: the sixth scenarios are unused leftovers; kanji can contain a quote byte (extractor fixed, five texts repaired).
 - Never seen yet: launch and load-out, docking / resupply, base messages, victory by flagship, campaign finished.
 - Next: milestone 4. Draft the full glossary (units, weapons, scenarios, buttons), then the user approves it.
+
+## 2026-12-25 Milestones 4-7, trial patches
+- Finished: all texts in English (116 program places, 528 data places, crash screen), title picture, tools/build.py, tools/title.py.
+  Seen in the emulator: all 20 maps with one computer turn each, both victory screens, time-out, next campaign map, campaign end,
+  save and reload, naming, base capture and resupply, docking, launch and load-out, crash screen.
+- Learned: why a sound board stops the game (NOTES, Emulator), and why test saves were broken (the emulator was killed).
+- Didn't work: single cursor steps are unreliable by script (1-3 hexes); the test disks put targets on several hexes instead.
+- Not checked: colony messages, "abandoned: no fuel", "Unit limit reached", the Classic Operation disk check, two-player
+  mode, a whole battle or campaign played normally, the sound of the music, another emulator or a real PC-98.
+- Trial patches (work/patches, not in git): A 7 KB, B 15 KB, C 16 KB; each rebuilds its English disk exactly.
+- Next: the user decides on the music repair and reviews the wording (milestone 8); then release (milestone 9, ask first).

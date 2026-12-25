@@ -66,16 +66,16 @@ There is no story text on the disks; the story was presumably in the printed man
   "N-88 BASIC(86) version 2.0", SHA-1 910fae67...) works; which PC-98 model it is from is unknown. Never commit it.
 - FONT.ROM (288,768 bytes) and SOUND.ROM (16,384) from the user are in use since 2026-12-25; the emulator reads font.rom
   itself, so letters now come from the ROM. ITF.ROM is not used: this emulator build has its own. Never commit any.
-- **Sound board + this disk set = "Disk I/O error" at start-up** [proved, cause open]. All on the ORIGINAL disks:
-  - Fails with the sound chip at its usual port 0188h: boards SND=2 (26K), 4 (86) and 6; with or without SOUND.ROM; other
-    interrupt, clock and memory settings; both emulator cores (np21x64w, np2x64w). Mode B and C alike.
-  - Works with no board, or with the chip moved away (opt26BRD=c1, opt86BRD=7e), where the game can't find it: no music.
-  - ERL is 65535 (no program line): probably CO failed first and RUN "ERS" then failed too [likely].
-  - BM2.BIN (music, loaded at 8000h, identical on B and C) looks for the chip at 0188h; if found it hooks the
-    screen-refresh interrupt (vector 0Ah) and plays from there. The failure appears about when that starts [likely
-    connected]. melt.bin does not touch the chip.
-  - Emulator fault, the dumper's altered disk, or real behaviour? [open]. A test on a real PC-98 or another emulator
-    would tell. Until then tests run without a board, and the music has never been heard.
+- **Sound board = "Disk I/O error" at start-up: a bug in the original music driver** [cause proved; repair tested]. BM2.BIN's
+  start-up (offset 0721h) calls its chip-write routine while DS = 0, so the routine's scratch word lands at 0000:05FA. That is
+  the segment of the BIOS pointer to the 2HD floppy settings (MEMW_F2HD_P_SEG in the emulator source); after that every disk
+  access fails if the BIOS uses the pointer. BIOSes that don't use it would not notice [likely why it was sold like this].
+  The call only repeats a write made just before (register 7 = B8h). Making its 3 bytes NOPs (file offset 725h, "e8 b9 fe")
+  cures it: SND=2 in both modes and with the Japanese disks, SND=4 in both modes. Nobody has listened to the music yet.
+  tools/build.py soundfix builds disks with the repair; the normal build leaves the driver alone.
+- **The emulator writes the last disk track only when it closes normally.** emu.py now closes it that way; killing it left
+  half-written saves that end in the crash screen (error 55) when loaded.
+- A carrier can't launch in the turn something landed on it. Base capture = last line of the weapon menu, next to the base.
 - The arrow keys did not move the cursor in the start menu; the number pad does (8/2/4/6). **Space** = confirm, Enter does
   nothing on the title screen. F1-F5 = the five buttons at the bottom; Esc goes back.
 - Start-up to title: about 12 s. A battle loads in roughly 10 s. Save states work; a state belongs to its run folder (copy

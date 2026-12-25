@@ -5,12 +5,12 @@
 | 1 | Original game running in a private emulator copy, both modes, screenshots of every screen | done 2026-12-25 except a few rare screens (see progress.md), left for milestone 7 |
 | 2 | First English on screen: work/test/ disks from first_english.py | done 2026-12-25: "Fleet" in the start menu, "Move / Atk / Lnch" in battle |
 | 3 | Full listing of the three programs (finish the token table); map each string to its screen and width | done 2026-12-25: listing.py, textmap.py |
-| 4 | Glossary approved by the user, then translate programs, unit/weapon data, scenarios | to do |
-| 5 | Unit-name generator (CO 55010-55050) in English word order | to do |
-| 6 | Title picture: English logo, credits, "Translation by shadwolf-labs" | to do |
-| 7 | Play every scenario and campaign through; results, error and save screens | to do |
-| 8 | User review, fixes | to do |
-| 9 | Patches, README, release v1.0 (ask first) | to do |
+| 4 | Glossary approved by the user, then translate programs, unit/weapon data, scenarios | done 2026-12-25 (text/, tools/build.py); wording not reviewed by the user |
+| 5 | Unit-name generator (CO 55010-55050) in English word order | done 2026-12-25: 3-letter English words, no code change needed |
+| 6 | Title picture: English logo, credits, "Translation by shadwolf-labs" | done 2026-12-25 (tools/title.py) |
+| 7 | Play every scenario and campaign through; results, error and save screens | mostly done 2026-12-25: every map loads and runs a computer turn; victory, time-out, campaign end, saves, bases, docking, launch seen. Not played through from start to finish by hand |
+| 8 | User review, fixes | waiting for the user |
+| 9 | Patches, README, release v1.0 (ask first) | trial patches made locally (work/patches); release waits for the user |
 
 ## For the user to decide (recommendation first)
 1. Repo name: harlock-pc98-en, under shadwolf-labs.

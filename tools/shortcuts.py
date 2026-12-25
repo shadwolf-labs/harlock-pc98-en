@@ -62,7 +62,8 @@ for d, p, own in (('B', 'HRC000', b'09'), ('C', 'HRC001', b'09')):              
     def far(l): n = int(l[2]); l[4 + n] = l[4 + n][:3] + b'34.44' + l[4 + n][8:]
     lines(k, M, base); lines(k, p + '.S01', far); open(os.path.join(out, f'base{EN}_{d}.d88'), 'wb').write(k.raw)
 k = disk('B')
-def dock(l): kill(l); l[4 + int(l[2])] = b'01 34.48 28 '; l[3] = b'06 07.23 35 '; l[4] = b'09 08.23' + l[4][8:]; l[5] = b'09 09.23' + l[5][8:]; l[6] = b'09 10.23' + l[6][8:]
+def dock(l):
+    n = int(l[2]); keep = l[4 + n:7 + n]; kill(l); l[4 + n:7 + n] = keep; l[3] = b'06 07.23 35 '; l[4] = b'09 08.23' + l[4][8:]; l[5] = b'09 09.23' + l[5][8:]; l[6] = b'09 10.23' + l[6][8:]
 def rough(name, edit):
     b = k.read(name); body, tail = b.split(b'\x1a', 1); l = body.split(b'\r\n'); edit(l); n = b'\r\n'.join(l) + b'\x1a'; k.write(name, n.ljust(len(b), b'\0'))
 rough('HRC000.S01', dock); open(os.path.join(out, f'dock{EN}_B.d88'), 'wb').write(k.raw)
