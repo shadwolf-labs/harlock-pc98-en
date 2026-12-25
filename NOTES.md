@@ -14,8 +14,8 @@ Marked **[proved]** = checked on the data, **[likely]** = strong inference, **[o
 - **Not a pristine copy** [proved]: B holds four saves of another game (UC0080.d 0-3, a Gundam campaign), and the save slots
   (HRC00x.d 0-3) and CAMS hold played games with joke unit names. Whether that came from a former owner or the maker is [open].
 - HRC000.M03 (a map) on B is overwritten with machine code. The disk reads back without errors, so it is not a bad dump.
-  No scenario refers to it. The last scenario of each mode (S06) asks for maps SPC8 / HLS8, which are not on the disks [open:
-  hidden or unfinished? test it in the emulator before translating].
+  No scenario refers to it. The last scenario of each mode (S06) asks for maps SPC8 / HLS8, which are not on the disks. CO
+  reads its name from JOBCON but shows only SCA (= 5) entries, so the menu never offers it [proved]: unused leftovers.
 
 ## Disk and file formats (details in the tools' headers)
 - File system: N88-DISK BASIC, see n88disk.py [proved: rewriting every file of A and B gives the identical disk].
@@ -40,7 +40,18 @@ Marked **[proved]** = checked on the data, **[likely]** = strong inference, **[o
    HRW, MZW, CPCL (win/clear pictures): no text.
 There is no story text on the disks; the story was presumably in the printed manual / "Data Manual Book" [likely].
 
+## Program listings
+- tokens.py matches the programs with the old source text on disk A (1,215 lines agree); listing.py prints them readably.
+  No unknown commands left; 15 rare ones (ELSE, DIM, DATA, READ, PEEK...) are named from context only [likely].
+- textmap.py: 149 distinct texts in the three programs, each with its screen and columns (work/text_map.tsv). Data files
+  of B and C: 533 distinct texts without the saves. ERS: 11 lines.
+- Scenario files (.S0n/.C0n): title; turn limit, reinforcement points of each side, .., map; number of units; then
+  "type x.y level name" per unit, Harlock's side first. Unit 1 of each side is the flagship / commander. JOBCON line 15
+  = number of scenarios in the menu.
+
 ## Traps
+- **A kanji code can contain the byte 22 (").** Never look for the closing quote with a plain search: use nbas.quote_end.
+  (Fixed 2026-12-25; before that five sentences were cut short in strings.tsv.) Commas (2c) can hide in kanji too.
 - Data files are read with BASIC's INPUT # / LINE INPUT #. With plain INPUT #, a **comma or quote ends the field**: avoid
   both in names. The numbers beside names look column-based: keep every line's layout (check *UD.LOAD, *SC.LOAD).
 - Screen layout is fixed columns (LOCATE x,y + PRINT). Replace text with the same number of columns.
@@ -70,5 +81,7 @@ There is no story text on the disks; the story was presumably in the printed man
 - Start-up to title: about 12 s. A battle loads in roughly 10 s. Save states work; a state belongs to its run folder (copy
   np21x64w.S0n to another run's folder to branch from it).
 - Menu path: Space, then Scenario / Campaign / Load Game, scenario, side (Harlock / Mazone / human vs human), battle.
-- The scenario menu lists five scenarios: the sixth (S06) is not offered [proved for both modes]. How to reach it is [open].
+- In battle: F2 opens the weapon menu, number pad aims, Space fires. Close the unit panel (Esc) before F4/F5. For one
+  cursor step use emu.py's tap step; with s_NOWAIT=true (full speed) the cursor runs away.
+- shortcuts.py builds test disks for rare screens: easy target, one-turn limit, sixth scenario (ends in the crash screen).
 - The fight window (animation, names, HP) opens over the map, also during the computer's turn.

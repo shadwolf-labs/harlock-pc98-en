@@ -22,3 +22,10 @@
 - Didn't work: changing sound ROM, interrupt, clock, memory, BIOS-emulation setting or emulator core.
 - Next: the missing screens of milestone 1 (no sound board), then milestone 3. Before release: settle the sound question,
   because players will have a sound board switched on.
+
+## 2026-12-25 Rare screens, milestone 3
+- Finished: weapon menu, aiming, advice balloon and fights in both modes, time-out results in both modes, crash screen
+  (captures/runs: sheet17, sheet18, P3). Full listings and the text map (milestone 3).
+- Learned: the sixth scenarios are unused leftovers; kanji can contain a quote byte (extractor fixed, five texts repaired).
+- Never seen yet: launch and load-out, docking / resupply, base messages, victory by flagship, campaign finished.
+- Next: milestone 4. Draft the full glossary (units, weapons, scenarios, buttons), then the user approves it.

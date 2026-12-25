@@ -36,5 +36,6 @@ the tools; the game runs in the private emulator (tools/emu.py). State: docs/pro
 ## Tools (Python 3; `python -X utf8 tools/X.py`)
 extract.py (disks -> work/, all Japanese -> work/strings.tsv) · pictures.py (pictures -> PNG; Pillow, numpy) ·
 first_english.py (round-trip check + proof disks in work/test/) · n88disk.py (disk image and file system) ·
-emu.py (invisible emulator runs, screenshots) · contact.py (contact sheets) ·
+emu.py (invisible emulator runs, screenshots) · contact.py (contact sheets) · listing.py (readable
+programs) · tokens.py (command table) · textmap.py (text -> screen) · shortcuts.py (test disks for rare screens) ·
 nbas.py (BASIC programs) · pc98text.py (text codes) · game.py (paths)

@@ -2,9 +2,9 @@
 | # | Milestone | State |
 |---|---|---|
 | 0 | Formats understood, tools written, round trips exact | done 2026-12-25 |
-| 1 | Original game running in a private emulator copy, both modes, screenshots of every screen | mostly done 2026-12-25: both modes run; see progress.md for screens still missing |
+| 1 | Original game running in a private emulator copy, both modes, screenshots of every screen | done 2026-12-25 except a few rare screens (see progress.md), left for milestone 7 |
 | 2 | First English on screen: work/test/ disks from first_english.py | done 2026-12-25: "Fleet" in the start menu, "Move / Atk / Lnch" in battle |
-| 3 | Full listing of the three programs (finish the token table); map each string to its screen and width | to do |
+| 3 | Full listing of the three programs (finish the token table); map each string to its screen and width | done 2026-12-25: listing.py, textmap.py |
 | 4 | Glossary approved by the user, then translate programs, unit/weapon data, scenarios | to do |
 | 5 | Unit-name generator (CO 55010-55050) in English word order | to do |
 | 6 | Title picture: English logo, credits, "Translation by shadwolf-labs" | to do |
