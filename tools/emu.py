@@ -4,7 +4,7 @@
 
 Writes to captures/runs/NAME/. The disks are copied there first: the game may write to them, the originals stay as they are.
 Steps: wait:S | shot:NAME | every:S:N:NAME (N screenshots S seconds apart) | key:K[*n] (Enter Esc Space Up Down Left
-Right F1-F10, N0-N9 = number pad, letters, digits) | tap:K[@SECONDS] (short press, default 0.02) | save:N / load:N (save state 0-9)
+Right Home Tab F1-F10, N0-N9 = number pad, letters, digits) | tap:K[@SECONDS] (short press, default 0.02) | save:N / load:N (save state 0-9)
 Machine ROMs, supplied by the user, go in captures/np21w/ (bios.rom, font.rom, sound.rom). Without them the emulator
 uses its own stand-in BIOS. Environment SND=2 (PC-9801-26K) or 4 (86) fits a sound board, still at volume 0;
 NOSNDROM=1 leaves sound.rom out; INI="key=value;key=value" adds emulator settings;
@@ -18,9 +18,9 @@ user32, gdi32 = ctypes.windll.user32, ctypes.windll.gdi32
 ctypes.windll.shcore.SetProcessDpiAwareness(2)          # real pixels: display scaling would shrink the screenshots
 for f in (user32.GetDC, gdi32.CreateCompatibleDC, gdi32.CreateCompatibleBitmap): f.restype = ctypes.c_void_p
 EMU = os.path.join(game.ROOT, 'captures', 'np21w'); RUNS = os.path.join(game.ROOT, 'captures', 'runs')
-VK = dict(ENTER=13, ESC=27, SPACE=32, LEFT=37, UP=38, RIGHT=39, DOWN=40, **{f'F{i}': 111 + i for i in range(1, 11)})
+VK = dict(ENTER=13, ESC=27, SPACE=32, LEFT=37, UP=38, RIGHT=39, DOWN=40, HOME=36, TAB=9, **{f'F{i}': 111 + i for i in range(1, 11)})
 VK.update({f'N{i}': 96 + i for i in range(10)})   # number pad
-EXT = {37, 38, 39, 40}
+EXT = {36, 37, 38, 39, 40}
 # READONLY: never writes settings back. Sound board none and all volumes 0. backgrnd=0: keeps running without focus.
 INI = """[NekoProject21]
 READONLY=true
@@ -102,7 +102,12 @@ class Emu:
             gdi32.DeleteObject(b); gdi32.DeleteDC(m); user32.ReleaseDC(h, dc); return w, t, buf.raw
         w, t, d = hd.on_desktop(grab); im = Image.frombuffer('RGB', (w, t), d, 'raw', 'BGRX', 0, 1)
         im.save(os.path.join(self.out, name + '.png')); return im
-    def stop(self): self.p.terminate(); self.p.wait(5)
+    def stop(self):
+        """Close normally: the emulator writes the last disk track to the .d88 only then. Force it only if that fails."""
+        if self.p.poll() is None: hd.on_desktop(lambda: user32.PostMessageW(self.hwnd, 0x10, 0, 0))
+        end = time.time() + 5
+        while self.p.poll() is None and time.time() < end: time.sleep(.2)
+        if self.p.poll() is None: print('had to force the emulator to stop'); self.p.terminate(); self.p.wait(5)
 
 def main(a):
     if len(a) < 4: print(__doc__); return 2
