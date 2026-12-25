@@ -15,3 +15,10 @@
   and results, win/clear pictures, loading one of the old saves to the end, the ERS crash screen, S06.
 - Didn't work: Enter and the arrow keys in menus (see NOTES, Emulator).
 - Next: the missing screens, then milestone 3.
+
+## 2026-12-25 Font and sound ROMs
+- Finished: the user's font ROM is used; original and English test disks run with it (captures/runs/F1, F2).
+- Learned: with a sound board fitted the original game stops with "Disk I/O error" (NOTES, Emulator). Cause not found.
+- Didn't work: changing sound ROM, interrupt, clock, memory, BIOS-emulation setting or emulator core.
+- Next: the missing screens of milestone 1 (no sound board), then milestone 3. Before release: settle the sound question,
+  because players will have a sound board switched on.

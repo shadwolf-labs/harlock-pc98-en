@@ -53,7 +53,18 @@ There is no story text on the disks; the story was presumably in the printed man
 - Private copy of Neko Project 21/W 0.86 rev84 in captures/np21w (from the user's Downloads folder; never touch that one).
 - A real BIOS is needed: without it the screen says "BASIC needs BIOS.ROM". The user's BIOS.ROM (98,304 bytes, contains
   "N-88 BASIC(86) version 2.0", SHA-1 910fae67...) works; which PC-98 model it is from is unknown. Never commit it.
-- No font ROM: the emulator draws letters from a Windows font, so letter shapes are not those of a real PC-98 [open].
+- FONT.ROM (288,768 bytes) and SOUND.ROM (16,384) from the user are in use since 2026-12-25; the emulator reads font.rom
+  itself, so letters now come from the ROM. ITF.ROM is not used: this emulator build has its own. Never commit any.
+- **Sound board + this disk set = "Disk I/O error" at start-up** [proved, cause open]. All on the ORIGINAL disks:
+  - Fails with the sound chip at its usual port 0188h: boards SND=2 (26K), 4 (86) and 6; with or without SOUND.ROM; other
+    interrupt, clock and memory settings; both emulator cores (np21x64w, np2x64w). Mode B and C alike.
+  - Works with no board, or with the chip moved away (opt26BRD=c1, opt86BRD=7e), where the game can't find it: no music.
+  - ERL is 65535 (no program line): probably CO failed first and RUN "ERS" then failed too [likely].
+  - BM2.BIN (music, loaded at 8000h, identical on B and C) looks for the chip at 0188h; if found it hooks the
+    screen-refresh interrupt (vector 0Ah) and plays from there. The failure appears about when that starts [likely
+    connected]. melt.bin does not touch the chip.
+  - Emulator fault, the dumper's altered disk, or real behaviour? [open]. A test on a real PC-98 or another emulator
+    would tell. Until then tests run without a board, and the music has never been heard.
 - The arrow keys did not move the cursor in the start menu; the number pad does (8/2/4/6). **Space** = confirm, Enter does
   nothing on the title screen. F1-F5 = the five buttons at the bottom; Esc goes back.
 - Start-up to title: about 12 s. A battle loads in roughly 10 s. Save states work; a state belongs to its run folder (copy

@@ -5,8 +5,10 @@
 Writes to captures/runs/NAME/. The disks are copied there first: the game may write to them, the originals stay as they are.
 Steps: wait:S | shot:NAME | every:S:N:NAME (N screenshots S seconds apart) | key:K[*n] (Enter Esc Space Up Down Left
 Right F1-F10, N0-N9 = number pad, letters, digits) | save:N / load:N (save state 0-9)
-Machine ROMs, supplied by the user, go in captures/np21w/ (bios.rom, font.rom or font.bmp). Without them the emulator
-uses its own stand-in BIOS. Several runs with different NAMEs may go at the same time."""
+Machine ROMs, supplied by the user, go in captures/np21w/ (bios.rom, font.rom, sound.rom). Without them the emulator
+uses its own stand-in BIOS. Environment SND=2 (PC-9801-26K) or 4 (86) fits a sound board, still at volume 0;
+NOSNDROM=1 leaves sound.rom out; INI="key=value;key=value" adds emulator settings;
+CORE=np2x64w uses the simpler PC-9801 emulator (286 processor) instead of np21x64w. Several runs with different NAMEs may go at the same time."""
 import ctypes, ctypes.wintypes as wt, os, shutil, sys, time, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'capture'))
@@ -33,6 +35,12 @@ STATSAVE=true
 SNDboard=0
 BEEP_vol=0
 volume_M=0
+volume_F=0
+volume_S=0
+volume_A=0
+volume_P=0
+volume_R=0
+volume_V=0
 Seek_Snd=false
 backgrnd=0
 DispSync=true
@@ -50,11 +58,12 @@ class BIH(ctypes.Structure):
 class Emu:
     def __init__(self, name, disks):
         self.out = os.path.join(RUNS, name); os.makedirs(self.out, exist_ok=True)
-        exe = os.path.join(self.out, 'np21x64w.exe')           # own folder and window class per run
+        core = os.environ.get('CORE', 'np21x64w'); exe = os.path.join(self.out, core + '.exe')           # own folder and window class per run
         for f in os.listdir(EMU):
+            if f.lower() == 'sound.rom' and os.environ.get('NOSNDROM'): continue
             if f.lower().endswith(('.exe', '.rom', '.bmp')): shutil.copy2(os.path.join(EMU, f), self.out)
         wid = 'H' + '%02X' % (zlib.crc32(name.encode()) & 255)
-        ini = os.path.join(self.out, 'np21x64w.ini'); open(ini, 'w').write(INI + f'np2winid={wid}\n')
+        ini = os.path.join(self.out, 'np21x64w.ini'); open(ini, 'w').write(INI.replace('Project21', 'Project21' if '21' in core else 'ProjectII').replace('SNDboard=0', 'SNDboard=' + os.environ.get('SND', '0')) + os.environ.get('INI', '').replace(';', '\n') + '\n' + f'np2winid={wid}\n')
         copies = []
         for i, d in enumerate(disks, 1):
             c = os.path.join(self.out, f'drive{i}.d88'); shutil.copyfile(d, c); copies.append(c)
