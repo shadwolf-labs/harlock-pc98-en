@@ -4,6 +4,7 @@
   six_B / six_C    start menu offers the sixth, hidden scenario
   kill_B / kill_C  enemy flagship two hexes away in scenario 1 and all campaign maps, our weapons always win
   camp1_A          'Scenario Game' opens the campaign menu; camp5_A: and a new campaign starts at its last map
+  scen1-5_A        the scenario menu starts on that entry; map1-5_A: 'Scenario Game', New = that campaign map
   base_B / base_C  bases beside our first unit (ours left, theirs right); dock_B: a fighter beside two carriers
 python -X utf8 tools/shortcuts.py [en]   en = made from the English disks of build.py (win_en_B.d88 ...)"""
 import os, sys
@@ -65,3 +66,11 @@ def dock(l): kill(l); l[4 + int(l[2])] = b'01 34.48 28 '; l[3] = b'06 07.23 35 '
 def rough(name, edit):
     b = k.read(name); body, tail = b.split(b'\x1a', 1); l = body.split(b'\r\n'); edit(l); n = b'\r\n'.join(l) + b'\x1a'; k.write(name, n.ljust(len(b), b'\0'))
 rough('HRC000.S01', dock); open(os.path.join(out, f'dock{EN}_B.d88'), 'wb').write(k.raw)
+for n in range(1, 6):                                            # start menus with scenario n / campaign map n already chosen
+    for tag in ('scen', 'map'):
+        k = disk('A'); l = nbas.load(k.read('CO')); m = dict((x[0], x) for x in l); v = b'\xf1' + bytes([0x10 + n])
+        if tag == 'scen': m[20240][1] = m[20240][1].replace(b'B\x01I\xf1\x11', b'B\x01I' + v, 1)
+        else:
+            m[20170][1] = m[20170][1].replace(b'\xf1\x12', b'\xf1\x11'); m[20670][1] = m[20670][1].replace(b'\xf1\x11', v).replace(b'"01"', b'"%02d"' % n)
+        assert n == 1 or bytes([0x10 + n]) in m[20240 if tag == 'scen' else 20670][1]
+        k.write('CO', nbas.save(l)); open(os.path.join(out, f'{tag}{n}{EN}_A.d88'), 'wb').write(k.raw)
