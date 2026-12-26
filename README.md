@@ -65,16 +65,27 @@ After patching (English 1.0):
 
 ## Playing
 
-Put disk A in drive 1. Put disk B (Fleet Battle) or disk C (Boarding) in drive 2 and start the machine.
+Put disk A in drive 1. Put disk B (Fleet Battle) or disk C (Boarding) in drive 2 and start the machine. At the title picture
+press Space; each press opens the next menu. Loading a map takes a while.
 
-| Key | Does |
+| Key | On the map |
 |---|---|
-| Number pad | moves the cursor |
-| Space | OK (Enter also works in menus) |
-| Enter | confirms a move; Space does not. Esc takes the move back |
-| Esc | back |
-| F1–F5 | the five buttons at the bottom of the screen |
+| Number pad 4 / 6 | left / right |
+| Number pad 7, 9, 1, 3 | the four diagonals |
+| Number pad 8 / 2 | up / down; also moves through menus |
+| Space | shows the unit under the cursor; OK in menus |
+| Enter | confirms a move; OK in menus |
+| Esc | back, cancel |
+| F1 / F2 / F3 | Move / Attack / Launch |
+| F4 (OPTION) | then F1 reinforcements, F2 unit list, F3 unit stats, F5 name a unit |
+| F5 (SYSTEM) | then F1 end turn, F2 save, F3 music on/off, F4 beep on/off |
 | Home / Clr (naming screen) | clears the name |
+
+- **Move:** cursor on your unit, F1, steer with the number pad, then **Enter** (Space does not confirm a move; Esc takes it back).
+- **Attack:** cursor on your unit, F2, choose a weapon, Space, cursor on the enemy, Space.
+- **Launch:** cursor on a carrier, F3, choose the unit, Space, choose its load-out with 4 / 6, Space. A carrier cannot launch in
+  the turn something landed on it.
+- **Load a saved game:** Load Game in the first menu.
 
 Abbreviations in the tables: Mv movement, Ar armor, Du durability, Ev evasion, Ft fighting, Ld load (units it can carry),
 VP reinforcement points, EP fuel, MP moves left.
