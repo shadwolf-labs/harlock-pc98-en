@@ -63,3 +63,10 @@
 - Learned: a move is confirmed with Enter only (GDO.sy2 line 6140); Space does nothing there and Esc takes the move back. Seen in fleet mode;
   same program in boarding mode. README corrected on this computer; the page online still says only "Space = OK".
 - README on this computer now has the full controls and how to move, attack and launch; not online yet.
+
+## 2026-12-25 Calm keys
+- Finished: Space, Enter, Esc and F keys count once per press; direction keys step once, repeat after about 0.35 s. Tested with SND=4: title menus,
+  map cursor (taps 0.04-0.2 s = one hex at clk_mult 4, 8, 20; both modes), move, weapon menu, aiming, unit lists, naming, save menu. Tested
+  without a board: docking, launch, load-out, reinforcements, time-out result and back to the title.
+- Learned: a comment is stored as 00 27 (a bare 27 is a syntax error); in turbo (s_NOWAIT) emu.py's short taps can be missed.
+- Only disk A changed for this. Next: the user tries it.

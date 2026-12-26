@@ -89,3 +89,4 @@ There is no story text on the disks; the story was presumably in the printed man
   `PC*60` empty loops per step; PC (1, 3, 6, 10) comes from a speed test at start-up (CO:1164-1166) and stops at 10. The map cursor
   (GDO.sy2 5040-5290) has no pause at all, so its speed is the machine's speed. Right key held 0.06 / 0.12 / 0.25 s with clk_mult=8: 3 / 3 / 5
   hexes; with clk_mult=4: 0.12 s = 3 hexes, 0.25 s = 3 hexes, but loading takes over twice as long.
+  Cured by tools/keys.py (2026-12-25): the description above is the original.

@@ -1,7 +1,8 @@
 """Builds the English disks -> work/test/harlock_en_A/B/C.d88. Texts: text/program.tsv, data.tsv, ers.bas (by place, no
 Japanese). First proves that every file and disk rebuilds byte for byte. Checks widths, sizes and leftovers.
-python -X utf8 tools/build.py [nosoundfix]
-The music driver repair (sound_fix) is included by the user's decision of 2026-12-25; nosoundfix leaves it out."""
+python -X utf8 tools/build.py [nosoundfix] [nokeyfix]
+The music driver repair (sound_fix) is included by the user's decision of 2026-12-25; nosoundfix leaves it out.
+keys.py (calm keys, same day) likewise: nokeyfix."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import game, n88disk, nbas, pc98text as T
@@ -81,6 +82,7 @@ def out(d, name):
     o = os.path.join(game.WORK, 'test'); os.makedirs(o, exist_ok=True); open(os.path.join(o, name + '.d88'), 'wb').write(d.raw)
 if __name__ == '__main__':
     D, p, q = build()
-    if sys.argv[1:] != ['nosoundfix']: sound_fix(D)
+    if 'nosoundfix' not in sys.argv: sound_fix(D)
+    if 'nokeyfix' not in sys.argv: import keys; keys.apply(D['A'])
     for x, d in D.items(): out(d, 'harlock_en_' + x)
     print(f'round trips exact; {p} program texts, {q} data texts; work/test/harlock_en_A/B/C.d88 written')
