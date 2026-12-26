@@ -71,7 +71,7 @@ There is no story text on the disks; the story was presumably in the printed man
   the segment of the BIOS pointer to the 2HD floppy settings (MEMW_F2HD_P_SEG in the emulator source); after that every disk
   access fails if the BIOS uses the pointer. BIOSes that don't use it would not notice [likely why it was sold like this].
   The call only repeats a write made just before (register 7 = B8h). Making its 3 bytes NOPs (file offset 725h, "e8 b9 fe")
-  cures it: SND=2 in both modes and with the Japanese disks, SND=4 in both modes. Nobody has listened to the music yet.
+  cures it: SND=2 in both modes and with the Japanese disks, SND=4 in both modes. The user listened (fleet mode, SND=4): music sounds great.
   tools/build.py includes the repair (user decision); `nosoundfix` leaves it out.
 - **The emulator writes the last disk track only when it closes normally.** emu.py now closes it that way; killing it left
   half-written saves that end in the crash screen (error 55) when loaded.

@@ -45,3 +45,10 @@
 - Finished: music repair in the normal build; final disks tested with no board, 26K and 86 in both modes, with save and reload;
   patches made with smallpatch.py and checked with xdelta3; README, screenshots; released as harlock-pc98-en v1.0.
 - Next: the user's wording review and players' reports; a full play-through; a test on another emulator.
+
+## 2026-12-25 Play copy, music heard
+- Finished: work/play (not in git) has the English disks, the emulator with sound on and a starter for each mode; saves stay there.
+  The user played the fleet disk with the 86 board: the music sounds great.
+- Learned: SCRN_MUL=16 in the emulator's settings file did not enlarge the window.
+- Not checked: Play Boarding.bat, music in boarding mode by ear.
+- Open: "Boarding" is a loose name for 白兵戦 (hand-to-hand combat); the user may want another word in 1.1.
