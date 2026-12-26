@@ -12,4 +12,5 @@
 - 2026-12-25: the music driver repair is in the normal build: the user chose it ("yes issue it with the problem fixed"). Reverse: build.py nosoundfix.
 - 2026-12-25: "Press Space" added to the title picture (user's yes; the original has no prompt). Reverse: remove that line in tools/title.py.
 - 2026-12-25: the user does not want anything called a version until they say 1.0 is finished. The v1.0 already on GitHub was published
-  on "yes issue it with the problem fixed"; what to do with it is the user's decision (asked, open).
+  on "yes issue it with the problem fixed"; the user says it is fine to
+  leave it. Nothing more goes online (push or release) until the user says "we're ready to version and push it".
