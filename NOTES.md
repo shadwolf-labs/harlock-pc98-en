@@ -85,3 +85,7 @@ There is no story text on the disks; the story was presumably in the printed man
   cursor step use emu.py's tap step; with s_NOWAIT=true (full speed) the cursor runs away.
 - shortcuts.py builds test disks for rare screens: easy target, one-turn limit, sixth scenario (ends in the crash screen).
 - The fight window (animation, names, HP) opens over the map, also during the computer's turn.
+- **Sensitive keys** [read in the code, measured]: the game reads the keys' up/down state directly, so a held key repeats at once. Menus pause
+  `PC*60` empty loops per step; PC (1, 3, 6, 10) comes from a speed test at start-up (CO:1164-1166) and stops at 10. The map cursor
+  (GDO.sy2 5040-5290) has no pause at all, so its speed is the machine's speed. Right key held 0.06 / 0.12 / 0.25 s with clk_mult=8: 3 / 3 / 5
+  hexes; with clk_mult=4: 0.12 s = 3 hexes, 0.25 s = 3 hexes, but loading takes over twice as long.
