@@ -52,3 +52,8 @@
 - Learned: SCRN_MUL=16 in the emulator's settings file did not enlarge the window.
 - Not checked: Play Boarding.bat, music in boarding mode by ear.
 - Open: "Boarding" is a loose name for 白兵戦 (hand-to-hand combat); the user may want another word in 1.1.
+
+## 2026-12-25 "Press Space" on the title
+- Finished: yellow line under the ship on disks B and C; both modes tested from title to map with SND=4. Only the title picture changed (255 bytes a disk).
+- Learned: the title and menus react to Space exactly like the Japanese original, also to very short taps.
+- Open: the online v1.0 (private, hidden or relabelled?); work/play still has the disks without the new line, because the user's saves are there.

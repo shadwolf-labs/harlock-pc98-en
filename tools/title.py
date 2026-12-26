@@ -63,6 +63,7 @@ def draw(p):
     line(p, '\u00a9 Leiji Matsumoto / TV Asahi / Toei Animation', 352, 335, 13)
     line(p, 'Planned and produced by Family Soft', 352, 353, 13)
     line(p, 'Translation by shadwolf-labs', 352, 371, 13)
+    line(p, 'Press Space', 80, 350, 15, YEL)   # not in the original (user decision 2026-12-25); the third menu box covers it
     return p
 def apply(D):
     for x in 'BC':

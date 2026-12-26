@@ -10,3 +10,6 @@
 - 2026-12-25: naming words are 3 letters + space, so two words and a number still fit the 10-column name. Reverse: CO:55010-55050 in text/program.tsv.
 - 2026-12-25: English logo redrawn in the style of the original (Impact, yellow and red); third credit line for the translation. Reverse: delete tools/title.py.
 - 2026-12-25: the music driver repair is in the normal build: the user chose it ("yes issue it with the problem fixed"). Reverse: build.py nosoundfix.
+- 2026-12-25: "Press Space" added to the title picture (user's yes; the original has no prompt). Reverse: remove that line in tools/title.py.
+- 2026-12-25: the user does not want anything called a version until they say 1.0 is finished. The v1.0 already on GitHub was published
+  on "yes issue it with the problem fixed"; what to do with it is the user's decision (asked, open).
