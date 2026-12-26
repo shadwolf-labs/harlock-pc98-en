@@ -58,3 +58,7 @@
 - Learned: the title and menus react to Space exactly like the Japanese original, also to very short taps.
 - The online v1.0 stays as it is; no push or release until the user says so.
 - Open: work/play still has the disks without the new line, because the user's saves are there.
+
+## 2026-12-25 Controls checked
+- Learned: a move is confirmed with Enter only (GDO.sy2 line 6140); Space does nothing there and Esc takes the move back. Seen in fleet mode;
+  same program in boarding mode. README corrected on this computer; the page online still says only "Space = OK".

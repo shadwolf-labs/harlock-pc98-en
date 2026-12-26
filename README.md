@@ -70,7 +70,8 @@ Put disk A in drive 1. Put disk B (Fleet Battle) or disk C (Boarding) in drive 2
 | Key | Does |
 |---|---|
 | Number pad | moves the cursor |
-| Space | OK |
+| Space | OK (Enter also works in menus) |
+| Enter | confirms a move; Space does not. Esc takes the move back |
 | Esc | back |
 | F1–F5 | the five buttons at the bottom of the screen |
 | Home / Clr (naming screen) | clears the name |
