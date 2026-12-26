@@ -16,3 +16,4 @@
   leave it. Nothing more goes online (push or release) until the user says "we're ready to version and push it".
 - 2026-12-25: calm keys (tools/keys.py): one shared key routine in all three programs, user's yes ("fixed across the board"). Goes beyond
   translation. Reverse: build.py nokeyfix. Side effects: start-up 1-2 s longer; emptied comment-only lines in CO to make room.
+- 2026-12-25: 1.1 published at the user's word ("go ahead and publish as 1.1"). Later versions again only when the user says so.

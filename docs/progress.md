@@ -70,3 +70,8 @@
   without a board: docking, launch, load-out, reinforcements, time-out result and back to the title.
 - Learned: a comment is stored as 00 27 (a bare 27 is a syntax error); in turbo (s_NOWAIT) emu.py's short taps can be missed.
 - Only disk A changed for this. Next: the user tries it.
+
+## 2026-12-25 Release 1.1
+- Finished: patches made and rebuilt exactly; the patched disks tested with no board and with the 86 board in both modes; saves made with 1.0 load
+  with the new disk A. README with full controls, new screenshots. The user says the keys feel much better.
+- Next: players' reports; boarding mode played by hand; a battle played to the end; another emulator or a real PC-98.

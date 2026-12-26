@@ -10,7 +10,7 @@
 | 6 | Title picture: English logo, credits, "Translation by shadwolf-labs" | done 2026-12-25 (tools/title.py) |
 | 7 | Play every scenario and campaign through; results, error and save screens | mostly done 2026-12-25: every map loads and runs a computer turn; victory, time-out, campaign end, saves, bases, docking, launch seen. Not played through from start to finish by hand |
 | 8 | User review, fixes | the user released 1.0 without a wording review; fixes as reports come in |
-| 9 | Patches, README, release v1.0 (ask first) | v1.0 released 2026-12-25 (github.com/shadwolf-labs/harlock-pc98-en) |
+| 9 | Patches, README, release v1.0 (ask first) | v1.0 and v1.1 released 2026-12-25 (github.com/shadwolf-labs/harlock-pc98-en) |
 
 ## For the user to decide (recommendation first)
 1. Repo name: harlock-pc98-en, under shadwolf-labs.

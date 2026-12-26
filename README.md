@@ -5,7 +5,7 @@ by **shadwolf-labs**. A turn-based strategy game on a hex map, with a fleet mode
 
 **Also known as:** Space Pirate Captain Harlock, Captain Herlock. **Platform:** NEC PC-98 (PC-9801 / PC-9821).
 
-**Current version: 1.0** (25 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1** (25 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -18,6 +18,9 @@ by **shadwolf-labs**. A turn-based strategy game on a hex map, with a fleet mode
 ![Choosing a load-out](screenshots/loadout.png)
 ![Victory](screenshots/victory.png)
 
+![The weapon menu](screenshots/weapons.png)
+![The unit list](screenshots/units.png)
+
 ## Translated
 
 - All menus, buttons and messages
@@ -28,10 +31,23 @@ by **shadwolf-labs**. A turn-based strategy game on a hex map, with a fleet mode
 
 Not translated: the old saved games on the disk images, and two unused scenarios that the game never offers.
 
-## Also fixed
+## Also improved
 
-The original stops with "Disk I/O error" at start-up on some set-ups when a sound board is fitted: the music driver overwrites
-the BIOS's pointer to the floppy settings. The patch removes that write (3 bytes on disks B and C).
+Two things go a little beyond translation:
+
+- **Sound boards.** The original stops with "Disk I/O error" at start-up on some set-ups when a sound board is fitted: the music
+  driver overwrites the BIOS's pointer to the floppy settings. The patch removes that write (3 bytes on disks B and C).
+- **Calmer keys (new in 1.1).** The original counted one key press many times and missed others, so menus ran away and the cursor
+  jumped several hexes. Now Space, Enter, Esc and the F keys count once per press; a direction key moves one step and repeats
+  only while you hold it, at the same speed on fast and slow machines.
+
+## Versions
+
+- **1.1:** calmer keys; "Press Space" on the title picture; full playing instructions below.
+- **1.0:** first release.
+
+Coming from 1.0? Patch the original disk A again and keep playing with your 1.0 disks B and C: your saves still load. (Only the
+"Press Space" line on the title is then missing.)
 
 ## Patching
 
@@ -39,9 +55,9 @@ Disks A, B and C each have their own patch. Disk D is not changed.
 
 | Your disk image | Patch |
 |---|---|
-| `Uchuu Kaizoku Captain Harlock (Disk A) [Copy Aid 98 II] [T69].d88` | `Captain.Harlock.PC-98.Disk.A.English.1.0.xdelta` |
-| `Uchuu Kaizoku Captain Harlock (Disk B) [Copy Aid 98 II].d88` | `Captain.Harlock.PC-98.Disk.B.English.1.0.xdelta` |
-| `Uchuu Kaizoku Captain Harlock (Disk C) [Copy Aid 98 II].d88` | `Captain.Harlock.PC-98.Disk.C.English.1.0.xdelta` |
+| `Uchuu Kaizoku Captain Harlock (Disk A) [Copy Aid 98 II] [T69].d88` | `Captain.Harlock.PC-98.Disk.A.English.1.1.xdelta` |
+| `Uchuu Kaizoku Captain Harlock (Disk B) [Copy Aid 98 II].d88` | `Captain.Harlock.PC-98.Disk.B.English.1.1.xdelta` |
+| `Uchuu Kaizoku Captain Harlock (Disk C) [Copy Aid 98 II].d88` | `Captain.Harlock.PC-98.Disk.C.English.1.1.xdelta` |
 
 Apply them with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. A patch refuses a
 file that is not the right image. The game writes its saves to disks B and C, so patch clean copies: images you have already
@@ -55,13 +71,13 @@ Checksums before patching:
 | B | 1,086,448 | DE1B8162 | 8566b2e4645cbbe630d7397fa1249abc | 1ceb50c0dddbc9a0f17b7ac1fa050a8768450547 |
 | C | 1,086,448 | 5768794D | 161c6d987f7b4ffad38331876a855280 | c06a17d9c1a9996d067e4da71dcbeb0f7abf087c |
 
-After patching (English 1.0):
+After patching (English 1.1):
 
 | Disk | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| A | 1,086,448 | CAB80AFB | f5eeff77b4ad2854a8657262873148b2 | 343e3d537a4b5410f3d96274323040c3438bd022 |
-| B | 1,086,448 | 0C32674B | 66381f2bcacd32b9b421099d5081166f | 240d3c755d18a248893028de413a8d1eb2d688d2 |
-| C | 1,086,448 | B77CAB04 | 87bc099bd0d4ec55ce671ff8bab02bee | dd8713dc4574e031125110d5467e312e94515213 |
+| A | 1,086,448 | A30F6429 | e8c95cc09121442c2c4dcc7ff748eeba | 1c42889dc9c7803b333d40e30c75a434d629c662 |
+| B | 1,086,448 | AD82F562 | 34ea9863dc38e5f99c7806d4a260d4e8 | 832b50483ad10df2bd4da2c7d29574ccf8334955 |
+| C | 1,086,448 | 2A925BEB | 8d60e150700d0861dc10e80b7302bebd | 92768b8f19eb80c7d6e6f25b5a8e60d04ffe0a24 |
 
 ## Playing
 
